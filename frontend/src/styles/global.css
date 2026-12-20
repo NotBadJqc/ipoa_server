@@ -1,0 +1,553 @@
+/* ============================================================
+   IPOA 全局样式 —— 青绿主题（浅色 / 深色）+ 胶囊按钮、毛玻璃、
+   高斯模糊动画、页面过渡、自定义滚动条
+   ============================================================ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* MiSans 全局字体栈 */
+  --font-sans: 'MiSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+    Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* ---- 主题色 ---- */
+  --accent: #076b5b;
+  --accent-hover: #05574a;
+  --accent-subtle: #d9ece6;
+
+  /* ---- 表面（背景 / 大容器 / 小容器）---- */
+  --canvas: #f5fbf7;          /* 背景色 + 大容器 */
+  --canvas-inset: #e9efec;    /* 小容器 */
+  --canvas-subtle: #e9efec;
+  --canvas-overlay: #f5fbf7;  /* 浮层 / 弹窗（大容器） */
+  --sidebar-bg: #d5dbd8;      /* 侧边栏 */
+
+  /* ---- 文字 ---- */
+  --fg-default: #12231e;
+  --fg-muted: #4f625c;
+  --fg-subtle: #6f7976;
+  --fg-onemph: #ffffff;
+
+  /* ---- 描边 ---- */
+  --border-default: #bfc9c4;  /* 容器描边 */
+  --border-muted: #cfd7d3;
+  --border-control: #6f7976;  /* 组件描边（输入框 / 勾选 / 描边按钮） */
+
+  /* ---- 按钮 ---- */
+  --btn-primary-fg: #ffffff;
+  --btn-primary-bg: #076b5b;
+  --btn-primary-bg-hover: #05574a;
+  --btn-secondary-fg: #334b45;
+  --btn-secondary-bg: #cde8df;
+  --btn-outline-border: #6f7976;
+  --btn-outline-fg: #076b5b;
+
+  --shadow-sm: 0 1px 3px rgba(18, 35, 30, 0.08);
+  --shadow-md: 0 8px 24px rgba(18, 35, 30, 0.12);
+  --shadow-lg: 0 16px 48px rgba(18, 35, 30, 0.16);
+  --success: #1a7f37;
+  --danger: #cf222e;
+  --warn: #9a6700;
+  --warn-bg: #fff8c5;
+  --glass-bg: rgba(245, 251, 247, 0.72);
+
+  /* Material Design 3 组件令牌 */
+  --md3-field-bg: #e9efec;
+  --md3-field-bg-hover: #e1e9e5;
+  --md3-field-bg-focus: #f5fbf7;
+  --md3-state-hover: rgba(7, 107, 91, 0.08);
+  --md3-state-press: rgba(7, 107, 91, 0.12);
+  --md3-elev1: 0 1px 2px rgba(18, 35, 30, 0.05), 0 2px 8px rgba(18, 35, 30, 0.06);
+  --md3-elev2: 0 1px 3px rgba(18, 35, 30, 0.1), 0 6px 16px rgba(18, 35, 30, 0.1);
+  --md3-motion: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Nuxt UI 语义令牌（!important 覆盖运行时注入的默认调色板）---- */
+  --ui-primary: #076b5b !important;
+  --ui-color-primary-50: #eaf7f3 !important;
+  --ui-color-primary-100: #d3efe8 !important;
+  --ui-color-primary-200: #a9dfd3 !important;
+  --ui-color-primary-300: #7ccdbd !important;
+  --ui-color-primary-400: #43b09c !important;
+  --ui-color-primary-500: #076b5b !important;
+  --ui-color-primary-600: #05594c !important;
+  --ui-color-primary-700: #04483e !important;
+  --ui-color-primary-800: #033830 !important;
+  --ui-color-primary-900: #022a24 !important;
+  --ui-color-primary-950: #011a16 !important;
+  /* 功能色 → Nuxt UI 状态调色板（toast 图标 / 描边） */
+  --ui-color-success-500: var(--success) !important;
+  --ui-color-error-500: var(--danger) !important;
+  --ui-color-info-500: var(--info) !important;
+  --ui-color-warning-500: var(--warn) !important;
+  --ui-bg: #f5fbf7 !important;
+  --ui-bg-muted: #e9efec !important;
+  --ui-bg-elevated: #f5fbf7 !important;
+  --ui-bg-accented: #e9efec !important;
+  --ui-bg-inverted: #12231e !important;
+  --ui-border: #bfc9c4 !important;
+  --ui-border-muted: #bfc9c4 !important;
+  --ui-border-accented: #6f7976 !important;
+  --ui-border-inverted: #12231e !important;
+  --ui-text-dimmed: #6f7976 !important;
+  --ui-text-muted: #4f625c !important;
+  --ui-text-toned: #33463f !important;
+  --ui-text: #12231e !important;
+  --ui-text-highlighted: #08120f !important;
+  --ui-text-inverted: #ffffff !important;
+
+  /* 全站统一圆角档位 */
+  --border-radius-small: 10px;
+  --border-radius-medium: 12px;
+  --border-radius-large: 16px;
+}
+
+/* ---- 深色主题 ---- */
+:root[data-theme='dark'],
+html.dark {
+  color-scheme: dark;
+
+  /* ---- 主题色 ---- */
+  --accent: #84d6c2;
+  --accent-hover: #9fe4d3;
+  --accent-subtle: #334b45;
+
+  /* ---- 表面（背景 / 大容器 / 小容器）---- */
+  --canvas: #0e1513;          /* 背景色 */
+  --canvas-inset: #1b211f;    /* 小容器 */
+  --canvas-subtle: #1b211f;
+  --canvas-overlay: #343b38;  /* 浮层 / 弹窗（大容器） */
+  --sidebar-bg: #0e1513;      /* 侧边栏 */
+
+  /* ---- 文字 ---- */
+  --fg-default: #e4efeb;
+  --fg-muted: #a2b3ad;
+  --fg-subtle: #89938f;
+  --fg-onemph: #00382e;
+
+  /* ---- 描边 ---- */
+  --border-default: #2a3330;  /* 容器描边 */
+  --border-muted: #202925;
+  --border-control: #55605b;  /* 组件描边 */
+
+  /* ---- 按钮 ---- */
+  --btn-primary-fg: #00382e;
+  --btn-primary-bg: #84d6c2;
+  --btn-primary-bg-hover: #9fe4d3;
+  --btn-secondary-fg: #cde8df;
+  --btn-secondary-bg: #334b45;
+  --btn-outline-border: #55605b;
+  --btn-outline-fg: #84d6c2;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.7);
+  --success: #3fb950;
+  --danger: #f85149;
+  --warn: #d29922;
+  --warn-bg: #272115;
+  --glass-bg: rgba(14, 21, 19, 0.72);
+
+  /* Material Design 3 组件令牌 */
+  --md3-field-bg: #1b211f;
+  --md3-field-bg-hover: #222b28;
+  --md3-field-bg-focus: #0e1513;
+  --md3-state-hover: rgba(132, 214, 194, 0.1);
+  --md3-state-press: rgba(132, 214, 194, 0.16);
+  --md3-elev1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --md3-elev2: 0 1px 3px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.5);
+  --md3-motion: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Nuxt UI 语义令牌（!important 覆盖运行时注入的默认调色板）---- */
+  --ui-primary: #84d6c2 !important;
+  --ui-color-primary-50: #0b211c !important;
+  --ui-color-primary-100: #113029 !important;
+  --ui-color-primary-200: #17453b !important;
+  --ui-color-primary-300: #215d50 !important;
+  --ui-color-primary-400: #3fa08c !important;
+  --ui-color-primary-500: #84d6c2 !important;
+  --ui-color-primary-600: #9ae0cf !important;
+  --ui-color-primary-700: #b0e9dc !important;
+  --ui-color-primary-800: #c7f1e7 !important;
+  --ui-color-primary-900: #ddf8f1 !important;
+  --ui-color-primary-950: #effcf8 !important;
+  /* 功能色 → Nuxt UI 状态调色板（toast 图标 / 描边） */
+  --ui-color-success-500: var(--success) !important;
+  --ui-color-error-500: var(--danger) !important;
+  --ui-color-info-500: var(--info) !important;
+  --ui-color-warning-500: var(--warn) !important;
+  --ui-bg: #0e1513 !important;        /* 全局页面背景色 */
+  --ui-bg-muted: #1b211f !important;
+  --ui-bg-elevated: #343b38 !important;
+  --ui-bg-accented: #3f4946 !important;
+  --ui-bg-inverted: #e4efeb !important;
+  --ui-border: #2a3330 !important;
+  --ui-border-muted: #2a3330 !important;
+  --ui-border-accented: #55605b !important;
+  --ui-border-inverted: #e4efeb !important;
+  --ui-text-dimmed: #89938f !important;
+  --ui-text-muted: #a2b3ad !important;
+  --ui-text-toned: #c3d2cc !important;
+  --ui-text: #e4efeb !important;
+  --ui-text-highlighted: #ffffff !important;
+  --ui-text-inverted: #00382e !important;
+}
+
+/* ============================================================
+   全局层级（z-index）规范 —— 由低到高：
+   0–100    页面内容（含 sticky 工具栏 20）
+   800      TopBlur 顶部渐进模糊条
+   900      浮动外壳（品牌 / 主导航 / 右上角胶囊）
+   1500     Nuxt UI 模态框（Modal / Slideover / Drawer 遮罩与对话框）
+   1600     Reka UI 弹出层（Popover / DropdownMenu / Select / Tooltip）
+            须高于模态框，保证模态框内的下拉、气泡可用
+   2000     LoadingBar 顶部加载条
+   2500     Toast 通知（须高于一切常规层，确保弹窗内操作反馈可见）
+   9000+    PrivacyGuard 隐私遮罩（最顶层）
+   ============================================================ */
+/* Nuxt UI 的 DialogOverlay / DialogContent 依赖 Portal 后的 DOM 顺序叠放，
+   自身不带 z-index，会被 800/900 的浮动外壳盖住，这里统一提升到模态层。 */
+[data-slot='overlay'] { z-index: 1500; }
+[role='dialog'] { z-index: 1500; background-color: var(--canvas-overlay); }
+/* Reka UI 弹出层包装器会把内容元素的计算 z-index 复制为内联样式（通常为 auto），
+   需用 !important 提升，否则通知面板 / 头像菜单会被 TopBlur 与胶囊盖住。 */
+[data-reka-popper-content-wrapper] { z-index: 1600 !important; }
+
+* { box-sizing: border-box; }
+
+/* ============================================================
+   UI 库：Nuxt UI（Tailwind CSS v4），主题令牌见 src/assets/main.css。
+   本文件仅保留项目自定义令牌与首页/外壳样式。
+   ============================================================ */
+
+html, body { height: 100%; margin: 0; }
+html { background: var(--canvas); }
+#app {
+  min-height: 100%;
+  background: var(--canvas);
+  transition: background-color 0.3s ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--fg-default);
+  background: var(--canvas);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 链接基础样式放入 base 层：非分层 CSS 会压过 Tailwind utilities 层，
+   导致 Nuxt UI 侧边栏等处的 text-muted/text-highlighted 工具类失效 */
+@layer base {
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+button, input, select, textarea { font-family: var(--font-sans); }
+
+/* 标题基础样式放入 base 层：非分层元素级规则会压过 utilities 层，
+   曾导致 Nuxt UI 导航栏 h1 被强制加下边距、与收起按钮垂直错位 */
+@layer base {
+  h1, h2, h3, h4 { color: var(--fg-default); margin: 0 0 0.5em; font-weight: 600; }
+}
+
+/* ---- 自定义滚动条 ---- */
+* { scrollbar-width: thin; scrollbar-color: var(--border-default) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: var(--border-default);
+}
+*::-webkit-scrollbar-thumb:hover { background-color: var(--fg-subtle); }
+
+/* ============================================================
+   胶囊按钮（MD3 Filled / Outlined / Text 语义）
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-outline-border);
+  background-color: transparent;
+  color: var(--btn-outline-fg);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.2s var(--md3-motion), border-color 0.2s var(--md3-motion),
+    color 0.2s var(--md3-motion), box-shadow 0.2s var(--md3-motion);
+}
+/* 悬停 / 按下：用 background-image 叠加半透明状态色，保留原有背景色（避免被直接替换变浅） */
+.btn:hover { background-image: linear-gradient(var(--md3-state-hover), var(--md3-state-hover)); border-color: var(--btn-outline-border); text-decoration: none; }
+.btn:active { background-image: linear-gradient(var(--md3-state-press), var(--md3-state-press)); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn.is-loading { pointer-events: none; }
+.btn .btn-spin { flex: 0 0 auto; display: inline-block; }
+/* M3 Filled：主色填充 + 一级高度阴影，悬浮升一级 */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: transparent;
+  color: var(--btn-primary-fg);
+  box-shadow: var(--md3-elev1);
+}
+.btn-primary:hover { background-color: var(--btn-primary-bg-hover); background-image: none; box-shadow: var(--md3-elev2); }
+.btn-primary:active { background-image: none; box-shadow: var(--md3-elev1); }
+/* 次要按钮：浅色底 + 深色文字 */
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  border-color: transparent;
+  color: var(--btn-secondary-fg);
+}
+.btn-secondary:hover { background-color: color-mix(in srgb, var(--btn-secondary-bg) 85%, var(--accent)); background-image: none; }
+.btn-danger { color: var(--danger); border-color: var(--border-default); }
+.btn-danger:hover { background-color: color-mix(in srgb, var(--danger) 8%, transparent); background-image: none; border-color: var(--danger); }
+.btn-danger:active { background-color: var(--danger); background-image: none; color: #fff; }
+.btn-ghost { border-color: transparent; background-color: transparent; color: var(--accent); }
+.btn-ghost:hover { background-image: linear-gradient(var(--md3-state-hover), var(--md3-state-hover)); }
+.btn-ghost:active { background-image: linear-gradient(var(--md3-state-press), var(--md3-state-press)); }
+.btn-sm { height: 32px; padding: 0 14px; font-size: 14px; }
+.btn-lg { height: 46px; padding: 0 24px; font-size: 17px; }
+.full { width: 100%; }
+
+/* ---- 卡片（圆角统一 8px） ---- */
+.card {
+  background: var(--canvas-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--md3-elev1);
+}
+
+/* ---- 表单（MD3 Filled Text Field： tonal 底 + 底部指示线） ---- */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field > label { font-weight: 600; font-size: 13px; color: var(--fg-default); }
+.input, .textarea, .select {
+  width: 100%;
+  padding: 10px 14px 9px;
+  border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
+  border: none;
+  border-bottom: 1px solid var(--border-control);
+  background: var(--md3-field-bg);
+  color: var(--fg-default);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: background-color 0.2s var(--md3-motion), border-color 0.2s var(--md3-motion);
+}
+.input:hover, .textarea:hover, .select:hover { background: var(--md3-field-bg-hover); }
+.input:focus, .textarea:focus, .select:focus {
+  background: var(--md3-field-bg-focus);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 8px;
+}
+.textarea { min-height: 96px; resize: vertical; border-radius: var(--border-radius-large); border: none; padding: 12px 14px; }
+.textarea:focus { padding: 12px 14px; }
+
+/* ---- 徽标（MD3 Chip 形态：10px 圆角） ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border-default);
+}
+.badge-reviewing { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.badge-approved { color: var(--success); background: var(--accent-subtle); border-color: transparent; }
+.badge-rejected { color: var(--danger); border-color: transparent; background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.badge-award { color: #fff; background: linear-gradient(135deg, #d4a017, #f0c14b); border-color: transparent; }
+.badge-vba { color: #8250df; background: color-mix(in srgb, #8250df 12%, transparent); border-color: transparent; }
+
+/* ---- 勾选框 ---- */
+input[type='checkbox'], input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--border-control);
+  background: var(--canvas);
+  cursor: pointer;
+  position: relative;
+  vertical-align: middle;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+input[type='checkbox'] { border-radius: 5px; }
+input[type='checkbox']:hover { border-color: var(--accent); }
+input[type='checkbox']:checked { background: var(--accent); border-color: var(--accent); }
+input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+select, .select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23656d76' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 34px;
+}
+
+/* ============================================================
+   动效：高斯模糊入场 / 页面切换 / 懒加载
+   ============================================================ */
+.blur-in { animation: blurIn 0.5s ease both; }
+@keyframes blurIn {
+  from { opacity: 0; filter: blur(12px); transform: scale(0.98); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.page-enter-active {
+  transition: opacity 0.34s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 0.34s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.page-leave-active {
+  transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.24s cubic-bezier(0.4, 0, 1, 1),
+    filter 0.24s cubic-bezier(0.4, 0, 1, 1);
+  /* 不做绝对定位：保持在文档流中撑起高度，避免切换时页尾先于内容跳出来 */
+}
+.page-enter-from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+.page-leave-to { opacity: 0; filter: blur(4px); transform: translateY(-6px); }
+
+/* ---- 毛玻璃 ---- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border-muted);
+}
+
+/* ---- 工具类 ---- */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+.muted { color: var(--fg-muted); }
+.row { display: flex; align-items: center; gap: 10px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.grid { display: grid; gap: 16px; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.spacer { flex: 1 1 auto; }
+.text-danger { color: var(--danger); }
+.text-success { color: var(--success); }
+
+/* ---- 深色模式：下拉箭头反色 ---- */
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] .select {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239198a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   板块标题（全新设计）：
+   像素标记（呼应 Banner 像素流体）+ 序号/英文副标 + 大标题
+   + 向右延伸渐隐的参考线 + 基线对齐的尾注
+   滚动进入视口时：模糊升起入场，参考线从左生长
+   ============================================================ */
+.wsec {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+.wsec-main { display: flex; flex-direction: column; flex: 0 0 auto; }
+.wsec-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.wsec-kicker b {
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+/* 像素标记：3px 方块 + 2px 间隙的稀疏簇，呼应 Banner 像素流体 */
+.wsec-pixels {
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  box-shadow:
+    5px 0 0 var(--accent),
+    10px 0 0 color-mix(in srgb, var(--accent) 40%, transparent),
+    0 5px 0 color-mix(in srgb, var(--accent) 65%, transparent),
+    5px 5px 0 var(--accent),
+    0 10px 0 color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.wsec-txt {
+  margin: 8px 0 0;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--fg-default);
+}
+/* 参考线：起笔一小段实色主题蓝，渐隐延伸向右 */
+.wsec-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  margin-bottom: 11px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0,
+    var(--accent) 28px,
+    var(--border-muted) 96px,
+    transparent 100%
+  );
+}
+.wsec-tail {
+  flex: 0 0 auto;
+  margin-bottom: 11px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+/* 入场动效（v-reveal 触发 .is-in） */
+.wsec {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wsec-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+.wsec.is-in { opacity: 1; transform: none; filter: blur(0); }
+.wsec.is-in .wsec-rule { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .wsec, .wsec-rule { transition: none; opacity: 1; transform: none; filter: none; }
+}
+@media (max-width: 860px) {
+  .wsec { gap: 14px; }
+  .wsec-txt { font-size: 22px; }
+  .wsec-rule { margin-bottom: 9px; }
+}
+
